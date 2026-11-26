@@ -1,15 +1,16 @@
-const express = require("express")
-const cors = require("cors")
+const express = require("express");
+const cors = require("cors");
 
-const routes = require("./src/routes")
+const app = express();
+app.use(cors());
+app.use(express.json());
 
-const app = express()
-app.use(cors())
-app.use(express.urlencoded({ extended: true }))
-app.use(express.json())
-app.use(routes)
-const porta = 3000
+const usuarioRoutes = require("./src/routes/usuario.routes");
+const ocorrenciaRoutes = require("./src/routes/ocorrencia.routes");
 
-app.listen(porta, () => {
-    console.log(`Servidor respondendo em: http://localhost:${porta}`)
-})
+app.use("/usuarios", usuarioRoutes);
+app.use("/ocorrencias", ocorrenciaRoutes);
+
+app.listen(3000, () => {
+    console.log("Online na porta 3000");
+});
